@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
@@ -94,24 +94,22 @@ class SignupForm(UserCreationForm):
 
 class ClassGroupForm(forms.ModelForm):
     required_css_class = "required-field"
-    academic_year = forms.IntegerField(
-        label="학년도", min_value=2020, max_value=2100, initial=datetime.now().year
-    )
 
     class Meta:
         model = ClassGroup
         fields = (
-            "academic_year",
-            "semester",
-            "course_name",
-            "section",
-            "professor",
-            "nickname",
+            "name",
+            "description",
+            "show_member_progress",
         )
-        help_texts = {"section": "분반이 없다면 '분반 없음'으로 입력하세요."}
         labels = {
-            "professor": "담당 교수 (선택)",
-            "nickname": "그룹 별칭 (선택)",
+            "description": "그룹 설명 (선택)",
+            "show_member_progress": "구성원 진행 상태 공개",
+        }
+        widgets = {
+            "description": forms.Textarea(
+                attrs={"rows": 4, "placeholder": "그룹의 목적이나 함께 관리할 내용을 적어 주세요."}
+            )
         }
 
 

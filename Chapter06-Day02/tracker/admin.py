@@ -8,20 +8,15 @@ from .models import (
     GroupMembership,
     EmailVerification,
     LoginAttempt,
+    PeerReminder,
     PushSubscription,
 )
 
 
 @admin.register(ClassGroup)
 class ClassGroupAdmin(admin.ModelAdmin):
-    list_display = (
-        "course_name",
-        "section",
-        "academic_year",
-        "semester",
-        "invite_code",
-    )
-    search_fields = ("course_name", "section", "invite_code")
+    list_display = ("name", "invite_code", "created_by", "created_at")
+    search_fields = ("name", "description", "invite_code")
 
 
 @admin.register(Assignment)
@@ -36,3 +31,4 @@ admin.site.register(PushSubscription)
 admin.site.register(AssignmentNotification)
 admin.site.register(EmailVerification)
 admin.site.register(LoginAttempt)
+admin.site.register(PeerReminder)

@@ -13,18 +13,13 @@ def create_verification_token():
 
 
 class ClassGroup(models.Model):
-    class Semester(models.TextChoices):
-        FIRST = "first", "1학기"
-        SECOND = "second", "2학기"
-        SUMMER = "summer", "여름학기"
-        WINTER = "winter", "겨울학기"
-
-    academic_year = models.PositiveSmallIntegerField("학년도")
-    semester = models.CharField("학기", max_length=10, choices=Semester.choices)
-    course_name = models.CharField("과목명", max_length=100)
-    section = models.CharField("분반", max_length=30)
-    professor = models.CharField("담당 교수", max_length=50, blank=True)
-    nickname = models.CharField("그룹 별칭", max_length=50, blank=True)
+    name = models.CharField("그룹 이름", max_length=100)
+    description = models.TextField("그룹 설명", blank=True)
+    show_member_progress = models.BooleanField(
+        "구성원 진행 상태 공개",
+        default=False,
+        help_text="그룹 구성원이 서로의 과제 진행 상태를 확인하고 미완료 구성원을 찌를 수 있습니다.",
+    )
     invite_code = models.CharField(
         "초대 코드", max_length=8, unique=True, default=create_invite_code, editable=False
     )
@@ -36,10 +31,10 @@ class ClassGroup(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ["-academic_year", "semester", "course_name", "section"]
+        ordering = ["name", "-created_at"]
 
     def __str__(self):
-        return f"{self.academic_year} {self.get_semester_display()} {self.course_name} {self.section}"
+        return self.name
 
 
 class GroupMembership(models.Model):
@@ -89,7 +84,7 @@ class Assignment(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.group.course_name} - {self.title}"
+        return f"{self.group.name} - {self.title}"
 
 
 class AssignmentProgress(models.Model):
@@ -164,6 +159,27 @@ class AssignmentNotification(models.Model):
                 name="unique_assignment_notification_schedule",
             )
         ]
+
+
+class PeerReminder(models.Model):
+    assignment = models.ForeignKey(
+        Assignment, on_delete=models.CASCADE, related_name="peer_reminders"
+    )
+    sender = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="sent_peer_reminders",
+    )
+    recipient = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="received_peer_reminders",
+    )
+    delivered_count = models.PositiveSmallIntegerField(default=0)
+    sent_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-sent_at"]
 
 
 class EmailVerification(models.Model):
