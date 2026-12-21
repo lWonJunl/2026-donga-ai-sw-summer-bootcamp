@@ -1,0 +1,50 @@
+All Rights Reserved
+SPDX-License-Identifier: LicenseRef-All-Rights-Reserved
+
+Copyright (c) 2026 lWonJunl. All rights reserved.
+
+The original source code, documents, notes, data, and configuration authored
+by the copyright holder in this repository (the "Work") may not be copied,
+modified, distributed, published, or used commercially without the prior
+written permission of the copyright holder. The Work may not be used to train,
+fine-tune, or evaluate machine-learning models, to build datasets, or for
+text and data mining.
+
+1. THIRD-PARTY MATERIALS.
+   Course materials, textbooks, problem sets, institutional materials, and
+   third-party libraries, fonts, and assets are not covered by this notice and
+   remain subject to their owners' terms. Their presence in this repository
+   does not grant any right to use them.
+
+2. NO IMPLIED LICENSE.
+   If this repository is accidentally made public or otherwise exposed, that
+   exposure grants no license of any kind. Except for viewing and forking as
+   permitted by the hosting platform's terms of service, no rights are granted.
+
+3. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+   DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THE WORK.
+
+4. PROJECT-SPECIFIC TERMS.
+   (a) Bootcamp materials. Lecture slides, handouts, datasets, exercises,
+       and sample code supplied by the Dong-A University National Center
+       of Excellence in Software or its instructors belong to their
+       owners and are not part of the Work. This includes any lecture
+       notes that summarize or adapt such materials, including copies
+       that remain in this repository's version history. The Work
+       covers only the author's own solutions, reports, and project
+       code.
+   (b) External services, data, and models. Third-party APIs, map
+       services, datasets, and models remain subject to their
+       providers' terms. This includes Python documentation content
+       (PSF license terms), Google News RSS, Kakao Maps, and the
+       EXAONE model (LG AI Research terms). API keys, tokens, and
+       credentials are not licensed and must not be reused.
+   (c) No misrepresentation. The Work may not be submitted or presented
+       as the work of anyone other than its author, including for
+       coursework, assessments, certifications, or competitions.
+   (d) Related repositories. Some weekly projects are early versions of
+       projects later maintained in separate repositories. The license
+       of each such repository applies only to that repository, not to
+       the copies or versions kept here.
